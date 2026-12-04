@@ -1,0 +1,49 @@
+javascript
+let questions = JSON.parse(localStorage.getItem('examQuestions')) || [];
+
+function updatePaper() {
+    document.getElementById('displaySchool').innerText = document.getElementById('schoolName').value || 'الجمهورية العربية السورية - وزارة التربية';
+    document.getElementById('displaySubject').innerText = 'المادة: ' + (document.getElementById('subjectName').value || '..................');
+    document.getElementById('displayDate').innerText = document.getElementById('examDate').value || 'التاريخ: .... / .... / 2026';
+}
+
+function addQuestion() {
+    const text = document.getElementById('questionText').value.trim();
+    const options = document.getElementById('questionOptions').value.trim();
+    const mark = document.getElementById('questionMark').value;
+
+    if (!text) return alert('يرجى كتابة نص السؤال أولاً');
+
+    questions.push({ id: Date.now(), text, options, mark });
+    localStorage.setItem('examQuestions', JSON.stringify(questions));
+    
+    document.getElementById('questionText').value = '';
+    document.getElementById('questionOptions').value = '';
+    renderQuestions();
+}
+
+function deleteQuestion(id) {
+    questions = questions.filter(q => q.id !== id);
+    localStorage.setItem('examQuestions', JSON.stringify(questions));
+    renderQuestions();
+}
+
+function renderQuestions() {
+    const list = document.getElementById('questionsList');
+    if (questions.length === 0) {
+        list.innerHTML = '<p class="empty-msg">ستظهر الأسئلة المضافة هنا...</p>';
+        return;
+    }
+
+    list.innerHTML = questions.map((q, index) => `
+        <div class="question-item">
+            <div class="q-header">
+                <span>س${index + 1}: ${q.text}</span>
+                <span>(${q.mark} درجات) <button class="delete-btn" onclick="deleteQuestion(${q.id})">❌</button></span>
+            </div>
+            ${q.options ? `<div class="q-options">${q.options.split('،').map(opt => `<span>⚪ ${opt.trim()}</span>`).join('')}</div>` : ''}
+        </div>
+    `).join('');
+}
+
+renderQuestions();
