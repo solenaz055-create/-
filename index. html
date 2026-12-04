@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع الامتحانات الذكي</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>صانع الامتحانات الذكي</h1>
+        <button onclick="window.print()" class="btn-print">طباعة / حفظ PDF</button>
+    </header>
+
+    <main class="container">
+        <!-- قسم الإدخال والتحرير -->
+        <section class="editor-panel">
+            <h2>إعداد بيانات الورقة</h2>
+            <input type="text" id="schoolName" placeholder="اسم المدرسة / المديرية" oninput="updatePaper()">
+            <input type="text" id="subjectName" placeholder="المادة الدراسية" oninput="updatePaper()">
+            <input type="text" id="examDate" placeholder="التاريخ والمدة" oninput="updatePaper()">
+
+            <hr>
+            <h2>إضافة سؤال جديد</h2>
+            <textarea id="questionText" rows="3" placeholder="اكتب نص السؤال هنا..."></textarea>
+            <input type="text" id="questionOptions" placeholder="الخيارات (افصل بينها بفاصلة: أ، ب، ج) - اختياري">
+            <input type="number" id="questionMark" placeholder="الدرجة" min="1" value="5">
+            <button onclick="addQuestion()" class="btn-add">+ إضافة السؤال للورقة</button>
+        </section>
+
+        <!-- قسم معاينة ورقة الامتحان (A4) -->
+        <section class="preview-panel">
+            <div class="exam-paper" id="examPaper">
+                <div class="paper-header">
+                    <div id="displaySchool">الجمهورية العربية السورية - وزارة التربية</div>
+                    <div id="displaySubject">المادة: ..................</div>
+                    <div id="displayDate">التاريخ: .... / .... / 2026</div>
+                </div>
+                <hr class="double-line">
+                <div id="questionsList" class="questions-container">
+                    <p class="empty-msg">ستظهر الأسئلة المضافة هنا...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
